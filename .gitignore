@@ -1,0 +1,13 @@
+# Tauri / Rust Build Files (Very Important)
+src-tauri/target/
+target/
+
+# Large model cache (if any)
+.huggingface/
+cache/
+models/
+
+# Logs & Temp
+*.log
+.DS_Store
+Thumbs.db

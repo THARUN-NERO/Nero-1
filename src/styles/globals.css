@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global styles for Nero */
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Custom scrollbar - VS Code style */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #424242;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4f4f4f;
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(0, 122, 204, 0.4);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { 
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Panel resizer */
+.resizer {
+  background: transparent;
+  cursor: col-resize;
+  transition: background 0.15s ease;
+}
+
+.resizer:hover {
+  background: #007acc;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 1px solid #007acc;
+  outline-offset: -1px;
+}
+
+/* Button base styles */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md font-medium transition-colors;
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nero-accent;
+}
+
+.btn-primary {
+  @apply bg-nero-accent text-white hover:bg-nero-accent-hover;
+}
+
+.btn-secondary {
+  @apply bg-nero-sidebar text-nero-text border border-nero-border hover:bg-nero-border;
+}
+
+.btn-ghost {
+  @apply bg-transparent text-nero-text hover:bg-nero-sidebar;
+}
+
+/* Input styles */
+.input {
+  @apply w-full px-3 py-2 bg-nero-bg border border-nero-border rounded-md text-nero-text;
+  @apply placeholder:text-nero-text-muted;
+  @apply focus:outline-none focus:border-nero-accent;
+}
+
+/* Code block styles */
+.code-block {
+  @apply font-mono text-sm bg-nero-bg p-4 rounded-lg border border-nero-border;
+  @apply overflow-x-auto;
+}

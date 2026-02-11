@@ -1,0 +1,23 @@
+# Nero AirLLM Dependencies
+# Layer-wise inference for memory-efficient local LLM usage
+
+# Core AirLLM
+airllm>=2.0.0
+
+# PyTorch (CPU/CUDA)
+torch>=2.0.0
+
+# Transformers + Hub
+transformers>=4.35.0
+optimum==1.17.0
+huggingface-hub>=0.19.0
+safetensors>=0.4.0
+
+# Acceleration
+accelerate>=0.24.0
+
+# Quantization (optional but recommended)
+bitsandbytes>=0.41.0
+
+# System utilities
+psutil>=5.9.0
